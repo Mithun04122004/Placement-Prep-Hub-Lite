@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode Tracker | Placement Prep Hub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            <i class="fa-solid fa-code"></i>
+            LeetCode Tracker
+        </h1>
+
+        <p>Track your daily DSA problem-solving progress.</p>
+
+        <a href="index.html" class="activity-btn">
+            <i class="fa-solid fa-house"></i>
+            Back to Dashboard
+        </a>
+
+        <div class="card">
+
+            <h3>Problems Completed</h3>
+
+            <h2 id="leetcode-count">0</h2>
+            <div class="leetcode-input">
+
+    <input type="text" id="problem-name"
+        placeholder="Enter problem name">
+
+    <select id="problem-difficulty">
+        <option value="">Select Difficulty</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+    </select>
+
+    <input type="text" id="problem-topic"
+        placeholder="Enter topic (Arrays, Strings...)">
+
+</div>
+
+            <button id="add-leetcode-btn" class="activity-btn">
+                <i class="fa-solid fa-plus"></i>
+                Add Problem
+            </button>
+
+            <button id="remove-leetcode-btn" class="activity-btn">
+                <i class="fa-solid fa-minus"></i>
+                Remove Problem
+            </button>
+            <hr>
+
+<h3>Completed Problems</h3>
+
+<ul id="problem-list"></ul>
+
+        </div>
+
+    </div>
+
+    <script src="js/leetcode.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,783 @@
+
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Design */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f6fb;
+    color: #1e293b;
+}
+
+/* Main Container */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #172554;
+    color: white;
+    padding: 30px 20px;
+}
+
+/* Sidebar Heading */
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 35px;
+}
+
+/* Navigation */
+.sidebar nav a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+/* Hover Effect */
+.sidebar nav a:hover {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+/* Dashboard Heading */
+.main-content h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* Dashboard Description */
+.main-content p {
+    color: #64748b;
+    font-size: 16px;
+}
+/* Welcome Section */
+/* Welcome Section */
+.welcome-section {
+    margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    font-size: 16px;
+    color: #64748b;
+}
+/* Card Top Border */
+.card {
+    border-top: 4px solid #2563eb;
+}
+
+/* Card Hover Animation */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.12);
+}
+
+/* Dashboard Responsive Design */
+@media (max-width: 1000px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+/* Daily Progress Section */
+.progress-section {
+    margin-top: 35px;
+}
+
+.progress-section h2 {
+    font-size: 23px;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.progress-section > p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.progress-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #2563eb;
+    border-radius: 20px;
+}
+/* Premium Live Clock */
+#current-time {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 24px;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #2563eb, #7c3aed, #06b6d4) border-box;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    color: #172554;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.12);
+    transition: all 0.3s ease;
+}
+
+#current-time:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+}
+/* Premium Date Styling */
+#current-date {
+    display: inline-block;
+    margin-top: 15px;
+    margin-right: 10px;
+    padding: 12px 18px;
+    background: #ffffff;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    transition: 0.3s ease;
+}
+
+#current-date:hover {
+    border-color: #7c3aed;
+    transform: translateY(-2px);
+}
+/* =================================
+   WELCOME SECTION
+================================= */
+
+.welcome-section {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb, #38bdf8);
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect */
+.welcome-section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Welcome Heading */
+.welcome-section h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* Welcome Description */
+.welcome-section p {
+    font-size: 15px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* Date and Time */
+#current-date,
+#current-time {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+/* =================================
+   DATE AND TIME STYLING
+================================= */
+
+#current-date,
+#current-time {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-top: 12px;
+    margin-right: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+#current-date:hover,
+#current-time:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px);
+}
+/* =================================
+   DASHBOARD SUMMARY CARDS
+================================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+/* Individual Card */
+/* Individual Card */
+
+.card {
+    background: linear-gradient(145deg, #ffffff, #f8faff);;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.08);
+    transition: all 0.3s ease;
+    animation: cardAppear 0.7s ease;
+}
+
+/* Card Hover */
+/* Card Hover Effect */
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.16);
+    border-color: #3b82f6;
+    background: linear-gradient(145deg, #ffffff, #eff6ff);
+}
+
+/* Card Heading */
+.card h3 {
+    font-size: 16px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+/* Dashboard Card Numbers */
+
+.card h2 {
+    font-size: 36px;
+    color: #2563eb;
+    margin-bottom: 10px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    transition: transform 0.3s ease;
+}
+
+/* Number Hover Effect */
+
+.card:hover h2 {
+    transform: scale(1.08);
+}
+
+/* Dashboard Card Description */
+
+.card p {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+    line-height: 1.6;
+    transition: color 0.3s ease;
+}
+
+/* Description Hover Effect */
+
+.card:hover p {
+    color: #334155;
+}
+/* Dashboard Card Icons */
+
+.card-icon {
+    font-size: 28px;
+    color: #2563eb;
+    margin-bottom: 18px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-icon {
+    transform: scale(1.2);
+}
+/* Dashboard Card Icons */
+
+.card-icon {
+    font-size: 25px;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+/* Icon Hover Effect */
+
+.card:hover .card-icon {
+    transform: scale(1.15) rotate(5deg);
+    background: #dbeafe;
+}
+/* Dashboard Card Heading */
+
+.card h3 {
+    font-size: 17px;
+    color: #334155;
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease;
+}
+
+/* Heading Hover Effect */
+
+.card:hover h3 {
+    color: #2563eb;
+}
+/* Dashboard Card Animation */
+
+@keyframes cardAppear {
+    from {
+        transform: translateY(15px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+/* Staggered Card Animation */
+
+.dashboard-cards .card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.dashboard-cards .card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dashboard-cards .card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.dashboard-cards .card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+/* Individual Dashboard Icon Colours */
+
+/* DSA - Purple */
+.dashboard-cards .card:nth-child(1) .card-icon {
+    color: #7c3aed;
+    background: #f3e8ff;
+}
+
+/* SQL - Green */
+.dashboard-cards .card:nth-child(2) .card-icon {
+    color: #059669;
+    background: #d1fae5;
+}
+
+/* Companies - Orange */
+.dashboard-cards .card:nth-child(3) .card-icon {
+    color: #ea580c;
+    background: #ffedd5;
+}
+
+/* Study Streak - Red */
+.dashboard-cards .card:nth-child(4) .card-icon {
+    color: #dc2626;
+    background: #fee2e2;
+}
+/* Card Heading Divider */
+
+.dashboard-cards .card h3 {
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.dashboard-cards .card h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* Divider Hover Effect */
+
+.dashboard-cards .card:hover h3::after {
+    width: 65px;
+}
+/* Dashboard Icon Glow Effect */
+
+.dashboard-cards .card:hover .card-icon {
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.18);
+    transform: scale(1.12) rotate(5deg);
+    transition: all 0.3s ease;
+}
+/* Responsive Dashboard Cards */
+
+@media (max-width: 768px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .card h2 {
+        font-size: 28px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+}
+/* Small Mobile Screen Optimization */
+
+@media (max-width: 480px) {
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 30px;
+    }
+
+    .welcome-section {
+        padding: 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 22px;
+    }
+
+}
+/* =================================
+   OVERALL PROGRESS SECTION
+================================= */
+
+.progress-section {
+    background: linear-gradient(145deg, #ffffff, #f8faff);
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 18px;
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.08);
+    transition: all 0.3s ease;
+}
+
+/* Progress Section Hover */
+
+.progress-section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.15);
+}
+
+/* Progress Heading */
+
+.progress-section h2 {
+    font-size: 22px;
+    color: #1e293b;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+/* Progress Description */
+
+.progress-section p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* Progress Information */
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Progress Bar Background */
+
+.progress-bar {
+    width: 100%;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Progress Bar Fill */
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    border-radius: 20px;
+    transition: width 1s ease;
+}
+/* =================================
+   PROGRESS BAR ANIMATION
+================================= */
+
+.progress-fill {
+    animation: progressAnimation 1.5s ease-in-out;
+}
+
+@keyframes progressAnimation {
+
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 0%;
+    }
+
+}
+/* =================================
+   PROGRESS BAR HOVER EFFECT
+================================= */
+
+.progress-bar {
+    transition: all 0.3s ease;
+}
+
+.progress-section:hover .progress-bar {
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.2);
+}
+
+.progress-section:hover .progress-fill {
+    filter: brightness(1.1);
+}
+/* Progress Percentage Badge */
+
+.progress-percentage {
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 800;
+    border: 1px solid #bfdbfe;
+    transition: all 0.3s ease;
+}
+
+.progress-percentage:hover {
+    background: #2563eb;
+    color: white;
+    transform: scale(1.08);
+}
+/* =================================
+   PROGRESS HEADING DESIGN
+================================= */
+
+.progress-section h2 {
+    position: relative;
+    padding-bottom: 14px;
+}
+
+.progress-section h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 55px;
+    height: 3px;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* Heading Divider Hover */
+
+.progress-section:hover h2::after {
+    width: 100px;
+}
+/* =================================
+   RESPONSIVE PROGRESS SECTION
+================================= */
+
+@media (max-width: 768px) {
+
+    .progress-section {
+        padding: 22px;
+        margin-top: 20px;
+    }
+
+    .progress-section h2 {
+        font-size: 19px;
+    }
+
+    .progress-section p {
+        font-size: 13px;
+    }
+
+    .progress-info {
+        font-size: 13px;
+    }
+
+    .progress-bar {
+        height: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .progress-section {
+        padding: 18px;
+    }
+
+    .progress-section h2 {
+        font-size: 17px;
+    }
+
+    .progress-percentage {
+        font-size: 13px;
+        padding: 5px 10px;
+    }
+
+}
+/* =================================
+   ACTIVITY BUTTONS
+================================= */
+
+.activity-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    margin-top: 12px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* Hover Effect */
+
+.activity-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(37, 99, 235, 0.3);
+    filter: brightness(1.08);
+}
+
+/* Click Effect */
+
+.activity-btn:active {
+    transform: scale(0.95);
+}
+/* Remove Button Styling */
+
+#remove-dsa-btn,
+#remove-company-btn {
+    background: linear-gradient(135deg, #dc2626, #f87171);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+/* Remove Button Hover */
+
+#remove-dsa-btn:hover,
+#remove-company-btn:hover {
+    box-shadow: 0 7px 18px rgba(220, 38, 38, 0.3);
+}
+/* Companies Page Styling */
+
+#company-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+#company-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#company-list button {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#company-list button:hover {
+    background: #c0392b;
+}

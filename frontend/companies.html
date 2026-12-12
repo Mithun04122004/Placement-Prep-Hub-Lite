@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Companies | Placement Prep Hub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            <i class="fa-solid fa-building"></i>
+            Companies
+        </h1>
+
+        <p>Track your placement applications.</p>
+
+        <a href="index.html" class="activity-btn">
+            <i class="fa-solid fa-house"></i>
+            Back to Dashboard
+        </a>
+
+        <div class="card">
+
+            <h3>Add Company</h3>
+
+            <input type="text" id="company-name"
+                placeholder="Enter company name">
+                <select id="company-status">
+    <option value="">Select Status</option>
+    <option value="Applied">Applied</option>
+    <option value="Online Assessment">Online Assessment</option>
+    <option value="Interview">Interview</option>
+    <option value="Selected">Selected</option>
+    <option value="Rejected">Rejected</option>
+              </select>
+
+            <button id="add-company-btn" class="activity-btn">
+                <i class="fa-solid fa-plus"></i>
+                Add Company
+            </button>
+
+            <h3>Applied Companies</h3>
+
+            <ul id="company-list"></ul>
+
+        </div>
+
+    </div>
+<script src="js/companies.js"></script>
+</body>
+</html>

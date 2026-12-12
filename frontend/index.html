@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Prep Hub – Lite</title>
+
+    <!-- CSS Connection -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- JavaScript Connection -->
+    <script src="js/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>Placement Hub</h2>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="companies.html">Companies</a>
+                <a href="leetcode.html">DSA Tracker</a>
+                <a href="planner.html">Daily Planner</a>
+                <a href="statistics.html">Statistics</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+        </aside>*-
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+
+                <h1 id="greeting">Welcome Back! 👋</h1>
+
+                <p>
+                    Track your progress and get ready for your dream placement.
+                </p>
+
+              <p id="current-date"></p>
+              <p id="current-time"></p>
+            </div>
+
+            <!-- Dashboard Summary Cards -->
+            <div class="dashboard-cards">
+
+                <!-- DSA Card -->
+                <!-- DSA Card -->
+     <div class="card">
+
+           <i class="fa-solid fa-code card-icon"></i>
+
+           <h3>DSA Problems</h3>
+
+           <h2 id="dsa-count">0</h2>
+
+           <p>Problems Completed</p>
+
+            <button id="add-dsa-btn" class="activity-btn">
+             <i class="fa-solid fa-plus"></i>
+        Add Problem
+            </button>
+
+          <button id="remove-dsa-btn" class="activity-btn">
+           <i class="fa-solid fa-minus"></i>
+        Remove Problem
+         </button>
+
+       </div>
+
+                <!-- SQL Card -->
+               <!-- SQL Card -->
+<div class="card">
+
+    <i class="fa-solid fa-server card-icon"></i>
+
+    <h3>SQL Practice</h3>
+
+    <h2 id="sql-count">0</h2>
+
+    <p>Topics Completed</p>
+
+    <button id="add-sql-btn" class="activity-btn">
+        <i class="fa-solid fa-plus"></i>
+        Add SQL Topic
+    </button>
+    <button id="remove-sql-btn" class="activity-btn">
+    <i class="fa-solid fa-minus"></i>
+    Remove SQL Topic
+</button>
+
+</div>
+
+                <!-- Companies Card -->
+              
+<div class="card">
+
+    <i class="fa-solid fa-bullseye card-icon"></i>
+
+    <h3>Companies</h3>
+
+    <h2 id="companies-count">0</h2>
+
+    <p>Companies Prepared</p>
+
+    <button id="add-company-btn" class="activity-btn">
+        <i class="fa-solid fa-plus"></i>
+        Add Company
+    </button>
+    <button id="remove-company-btn" class="activity-btn">
+    <i class="fa-solid fa-minus"></i>
+    Remove Company
+</button>
+
+</div>
+<!-- Study Streak Card -->
+
+<div class="card">
+
+    <i class="fa-solid fa-fire card-icon"></i>
+
+    <h3>Study Streak</h3>
+
+    <h2 id="streak-count">0</h2>
+
+    <p>Consecutive Days</p>
+
+    <button id="streak-btn" class="activity-btn">
+        <i class="fa-solid fa-check"></i>
+        Mark Today's Practice
+    </button>
+
+</div>
+            <!-- Overall Progress Section -->
+
+<div class="progress-section">
+
+    <h2>Overall Preparation Progress</h2>
+
+    <p>Keep going! Every step takes you closer to your dream job.</p>
+
+    <div class="progress-info">
+    <span>Preparation Progress</span>
+    <span class="progress-percentage">0%</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+</div>
+                            
+
+            </div> <!-- dashboard-cards ends here -->
+
+            <!-- Paste Daily Progress Section here -->
+
+
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript Connection -->
+   
+
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Planner | Placement Prep Hub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            <i class="fa-solid fa-calendar-check"></i>
+            Study Planner
+        </h1>
+
+        <p>Plan and manage your daily placement preparation.</p>
+
+        <a href="index.html" class="activity-btn">
+            <i class="fa-solid fa-house"></i>
+            Back to Dashboard
+        </a>
+
+        <div class="card">
+
+            <h3>Add Study Task</h3>
+
+            <input type="text" id="task-input"
+                placeholder="Enter your study task">
+
+            <input type="date" id="task-date">
+
+            <button id="add-task-btn" class="activity-btn">
+                <i class="fa-solid fa-plus"></i>
+                Add Task
+            </button>
+
+            <h3>My Study Tasks</h3>
+
+            <ul id="task-list"></ul>
+
+        </div>
+
+    </div>
+
+    <script src="js/planner.js"></script>
+
+</body>
+</html>
