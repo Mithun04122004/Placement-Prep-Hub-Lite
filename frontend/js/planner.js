@@ -7,94 +7,73 @@ const taskDate = document.getElementById("task-date");
 const addTaskButton = document.getElementById("add-task-btn");
 const taskList = document.getElementById("task-list");
 
-// Load saved tasks
-let tasks = JSON.parse(localStorage.getItem("studyTasks")) || [];
+let tasks = [];
 
-// Display tasks
 function displayTasks() {
-
     taskList.innerHTML = "";
 
-    tasks.forEach((task, index) => {
-
+    tasks.forEach((task) => {
         const li = document.createElement("li");
+        li.textContent = `${task.name} - ${task.taskDate} `;
 
-        li.textContent = task.name + " - " + task.date + " ";
-
-        // Complete button
         const completeButton = document.createElement("button");
-
         completeButton.textContent = task.completed ? "Completed" : "Complete";
-
-        completeButton.addEventListener("click", function () {
-
-            tasks[index].completed = !tasks[index].completed;
-
-            saveTasks();
-
+        completeButton.addEventListener("click", async function () {
+            try {
+                await apiRequest(`/tasks/${task.id}/toggle`, { method: "PATCH" });
+                await loadTasks();
+            } catch (err) {
+                alert(err.message);
+            }
         });
 
-        // Remove button
         const removeButton = document.createElement("button");
-
         removeButton.textContent = "Remove";
-
-        removeButton.addEventListener("click", function () {
-
-            tasks.splice(index, 1);
-
-            saveTasks();
-
+        removeButton.addEventListener("click", async function () {
+            try {
+                await apiRequest(`/tasks/${task.id}`, { method: "DELETE" });
+                await loadTasks();
+            } catch (err) {
+                alert(err.message);
+            }
         });
 
         li.appendChild(completeButton);
         li.appendChild(removeButton);
-
         taskList.appendChild(li);
-
     });
-
 }
 
-// Save tasks
-function saveTasks() {
-
-    localStorage.setItem("studyTasks", JSON.stringify(tasks));
-
-    displayTasks();
-
+async function loadTasks() {
+    try {
+        tasks = await apiRequest("/tasks");
+        displayTasks();
+    } catch (err) {
+        console.error("Failed to load study tasks:", err);
+    }
 }
 
-// Add task
-addTaskButton.addEventListener("click", function () {
-
+addTaskButton.addEventListener("click", async function () {
     const name = taskInput.value.trim();
     const date = taskDate.value;
 
     if (name === "" || date === "") {
-
         alert("Please enter a task and select a date!");
-
         return;
-
     }
 
-    tasks.push({
-
-        name: name,
-        date: date,
-        completed: false
-
-    });
-
-    saveTasks();
-
-    taskInput.value = "";
-    taskDate.value = "";
-
-    alert("Study task added successfully!");
-
+    try {
+        await apiRequest("/tasks", {
+            method: "POST",
+            body: JSON.stringify({ name, taskDate: date })
+        });
+        taskInput.value = "";
+        taskDate.value = "";
+        await loadTasks();
+        alert("Study task added successfully!");
+    } catch (err) {
+        alert(err.message);
+    }
 });
 
-// Load tasks when page opens
-displayTasks();
+loadTasks();

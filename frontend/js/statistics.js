@@ -2,17 +2,17 @@
 // STATISTICS DASHBOARD
 // ======================================
 
-document.getElementById("stats-dsa").textContent =
-    localStorage.getItem("dsaCount") || 0;
+async function loadStatistics() {
+    try {
+        const stats = await apiRequest("/statistics");
+        document.getElementById("stats-dsa").textContent = stats.dsaCount ?? 0;
+        document.getElementById("stats-sql").textContent = stats.sqlCount ?? 0;
+        document.getElementById("stats-companies").textContent = stats.companiesCount ?? 0;
+        document.getElementById("stats-streak").textContent = stats.streakCount ?? 0;
+        document.getElementById("stats-leetcode").textContent = stats.leetcodeCount ?? 0;
+    } catch (err) {
+        console.error("Failed to load statistics:", err);
+    }
+}
 
-document.getElementById("stats-sql").textContent =
-    localStorage.getItem("sqlCount") || 0;
-
-document.getElementById("stats-companies").textContent =
-    localStorage.getItem("companiesCount") || 0;
-
-document.getElementById("stats-streak").textContent =
-    localStorage.getItem("streakCount") || 0;
-
-document.getElementById("stats-leetcode").textContent =
-    localStorage.getItem("leetcodeCount") || 0;
+loadStatistics();

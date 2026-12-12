@@ -1,1 +1,6 @@
 *.class
+backend/target/
+**/.idea/
+*.log
+.env
+.DS_Store

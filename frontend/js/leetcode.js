@@ -3,39 +3,57 @@
 // ======================================
 
 const leetcodeCount = document.getElementById("leetcode-count");
-
 const addLeetcodeButton = document.getElementById("add-leetcode-btn");
-
 const removeLeetcodeButton = document.getElementById("remove-leetcode-btn");
-// Get Problem Input Elements
-
 const problemName = document.getElementById("problem-name");
-
 const problemDifficulty = document.getElementById("problem-difficulty");
-
 const problemTopic = document.getElementById("problem-topic");
-// Get Problem List
-
 const problemList = document.getElementById("problem-list");
-// Load Saved Problems
 
-let problems = JSON.parse(localStorage.getItem("leetcodeProblems")) || [];
+let problems = [];
 
-// Load saved count
-let currentCount = Number(localStorage.getItem("leetcodeCount")) || 0;
+function displayProblems() {
+    problemList.innerHTML = "";
+    leetcodeCount.textContent = problems.length;
 
-// Display saved count
-leetcodeCount.textContent = currentCount;
+    problems.forEach((problem) => {
+        const li = document.createElement("li");
 
-// Add problem
-// Add problem with details
+        const title = document.createElement("strong");
+        title.textContent = problem.name;
 
-addLeetcodeButton.addEventListener("click", function () {
+        const details = document.createTextNode(` - ${problem.difficulty} - ${problem.topic} `);
 
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", async function () {
+            try {
+                await apiRequest(`/problems/${problem.id}`, { method: "DELETE" });
+                await loadProblems();
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+
+        li.appendChild(title);
+        li.appendChild(details);
+        li.appendChild(deleteButton);
+        problemList.appendChild(li);
+    });
+}
+
+async function loadProblems() {
+    try {
+        problems = await apiRequest("/problems");
+        displayProblems();
+    } catch (err) {
+        console.error("Failed to load problems:", err);
+    }
+}
+
+addLeetcodeButton.addEventListener("click", async function () {
     const name = problemName.value.trim();
-
     const difficulty = problemDifficulty.value;
-
     const topic = problemTopic.value.trim();
 
     if (name === "" || difficulty === "" || topic === "") {
@@ -43,102 +61,32 @@ addLeetcodeButton.addEventListener("click", function () {
         return;
     }
 
-    const newProblem = {
-        name: name,
-        difficulty: difficulty,
-        topic: topic
-    };
-
-    problems.push(newProblem);
-
-    localStorage.setItem("leetcodeProblems", JSON.stringify(problems));
-
-    currentCount = problems.length;
-
-    leetcodeCount.textContent = currentCount;
-
-    localStorage.setItem("leetcodeCount", currentCount);
-
-    problemName.value = "";
-    problemDifficulty.value = "";
-    problemTopic.value = "";
-
-    displayProblems();
-
-    alert("Problem added successfully!");
-
-});
-
-// Remove problem
-// ======================================
-// REMOVE LEETCODE PROBLEM
-// ======================================
-
-removeLeetcodeButton.addEventListener("click", function () {
-
-    if (problems.length > 0) {
-
-        problems.pop();
-
-        localStorage.setItem("leetcodeProblems", JSON.stringify(problems));
-
-        currentCount = problems.length;
-
-        leetcodeCount.textContent = currentCount;
-
-        localStorage.setItem("leetcodeCount", currentCount);
-
-        displayProblems();
-
-        alert("Problem removed successfully!");
-
+    try {
+        await apiRequest("/problems", {
+            method: "POST",
+            body: JSON.stringify({ name, difficulty, topic })
+        });
+        problemName.value = "";
+        problemDifficulty.value = "";
+        problemTopic.value = "";
+        await loadProblems();
+        alert("Problem added successfully!");
+    } catch (err) {
+        alert(err.message);
     }
-
 });
-// Display Completed Problems
 
-function displayProblems() {
+removeLeetcodeButton.addEventListener("click", async function () {
+    if (problems.length === 0) {
+        return;
+    }
+    try {
+        await apiRequest("/problems/latest", { method: "DELETE" });
+        await loadProblems();
+        alert("Problem removed successfully!");
+    } catch (err) {
+        alert(err.message);
+    }
+});
 
-    problemList.innerHTML = "";
-
-    problems.forEach((problem, index) => {
-
-        const li = document.createElement("li");
-
-        li.innerHTML = `
-            <strong>${problem.name}</strong>
-            - ${problem.difficulty}
-            - ${problem.topic}
-
-            <button onclick="deleteProblem(${index})">
-                Delete
-            </button>
-        `;
-
-        problemList.appendChild(li);
-
-    });
-
-}
-// Display saved problems when page opens
-
-displayProblems();
-// ======================================
-// DELETE INDIVIDUAL LEETCODE PROBLEM
-// ======================================
-
-function deleteProblem(index) {
-
-    problems.splice(index, 1);
-
-    localStorage.setItem("leetcodeProblems", JSON.stringify(problems));
-
-    currentCount = problems.length;
-
-    leetcodeCount.textContent = currentCount;
-
-    localStorage.setItem("leetcodeCount", currentCount);
-
-    displayProblems();
-
-}
+loadProblems();

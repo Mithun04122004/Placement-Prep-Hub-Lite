@@ -1,0 +1,46 @@
+CREATE DATABASE IF NOT EXISTS placement_prep;
+USE placement_prep;
+
+CREATE TABLE IF NOT EXISTS user_profile (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL DEFAULT '',
+    email VARCHAR(150) NOT NULL DEFAULT '',
+    college VARCHAR(150) NOT NULL DEFAULT '',
+    department VARCHAR(100) NOT NULL DEFAULT '',
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS companies (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL UNIQUE,
+    status VARCHAR(50) NOT NULL DEFAULT 'Applied',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS leetcode_problems (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(200) NOT NULL,
+    difficulty VARCHAR(20) NOT NULL,
+    topic VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS study_tasks (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    task_date DATE NOT NULL,
+    completed BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS prep_metrics (
+    id BIGINT PRIMARY KEY,
+    dsa_count INT NOT NULL DEFAULT 0,
+    sql_count INT NOT NULL DEFAULT 0,
+    streak_count INT NOT NULL DEFAULT 0,
+    last_practice_date DATE NULL
+);
+
+INSERT INTO prep_metrics (id, dsa_count, sql_count, streak_count, last_practice_date)
+VALUES (1, 0, 0, 0, NULL)
+ON DUPLICATE KEY UPDATE id = id;
